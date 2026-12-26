@@ -59,6 +59,17 @@ section.block{padding:2.5rem 1.2rem 3rem}
 .don p{margin-bottom:.3rem}
 .don .btn{font-size:.9rem;padding:.4rem 1rem;margin-bottom:.6rem}
 #copie{margin-top:1rem}
+.marque{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;font-family:var(--display);color:#a87c12}
+.marque b{font-weight:400;font-size:2rem;letter-spacing:.08em}
+.marque span{font-size:1rem}
+#temoignagesList .row{position:relative;display:flex;flex-direction:column;margin:0 0 1.2rem;padding:3.2rem 1.4rem 1.4rem;background:#fff;border:3px solid #b08a2e;border-radius:14px;outline:2px solid var(--line);outline-offset:-11px;text-align:left}
+#temoignagesList .row::before,#temoignagesList .row::after{content:"";position:absolute;top:1.2rem;left:1.3rem;width:1.5rem;height:1.25rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' fill='none' stroke='%23b08a2e' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 13L2 4l6 4 4-6 4 6 6-4-1 9zM4 18h16'/%3E%3C/svg%3E") center/contain no-repeat}
+#temoignagesList .row::after{left:auto;right:1.3rem}
+#temoignagesList .row p{order:1;margin:0;color:var(--ink)}
+#temoignagesList .row h3{order:2;margin-top:1.1rem;padding-top:1rem;border-top:1px solid #b08a2e;font-size:1.3rem;color:var(--ink)}
+#temoignagesList .row h3::before{content:"— "}
+.video{max-width:36rem;margin:1.2rem auto 0;aspect-ratio:16/9;border:3px solid var(--gold);border-radius:14px;overflow:hidden;background:#000}
+.video iframe{width:100%;height:100%;border:0}
 .list{max-width:36rem;margin:0 auto}
 .row{padding:1.2rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .row:last-child{border-bottom:0}
@@ -77,15 +88,25 @@ section.block{padding:2.5rem 1.2rem 3rem}
 
 footer{padding:2rem 1.2rem;border-top:3px double var(--gold);font:1.15rem var(--display)}
 footer small{display:block;font:.9rem var(--body);color:var(--muted)}
-</style>
+
+  .pro{max-width:34rem;margin:0 auto;text-align:left}
+  .pro h2{text-align:center;margin-bottom:.4rem}
+  .intro{text-align:center;color:var(--muted);margin-bottom:2rem}
+  .pro h3{font:700 .95rem var(--body);color:var(--violet);padding-bottom:.5rem;border-bottom:2px solid var(--gold);margin-top:2rem}
+  .l{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+  .l span{color:var(--muted);font-size:.95rem}
+  .l b,.l a{text-align:right;overflow-wrap:anywhere}
+  .l a{font-weight:700;text-decoration:none;color:var(--violet)}
+  .pro .btn{display:block;text-align:center;margin:1.8rem 0 0;background:var(--violet);border-color:var(--violet);color:#fff}
+  </style>
 </head>
 <body>
 
 <header>
-  <a class="name" href="#accueil"><img data-logo alt=""><span data-nom>EREC Spirit Move</span></a>
+  <a class="name" href="#accueil"><img data-logo alt=""><span class="marque"><b>EREC</b><span>Spirit Move</span></span></a>
   <nav aria-label="Menu principal">
     <a href="#accueil">Accueil</a>
-    <a href="#cultes">Cultes</a>
+    <a href="#enseignements">Enseignements</a>
     <a href="#eglise">L'église</a>
     <a href="#vision">Vision</a>
     <a href="#programmes">Programmes</a>
@@ -102,8 +123,8 @@ footer small{display:block;font:.9rem var(--body);color:var(--muted)}
       <div class="arch">
         <img data-logo alt="Logo de l'Église Ressuscitée et Consacrée, Spirit Move">
         <h1 tabindex="-1">Bienvenue à la maison</h1>
-        <p>Un lieu pour adorer Dieu, grandir dans sa Parole et trouver une famille.</p>
-        <a class="btn" href="#cultes">Voir les cultes</a>
+        <p>« Connais-toi par Jésus et règne comme la personne spéciale que tu es. »</p>
+        <a class="btn" href="#enseignements">Voir les enseignements</a>
         <a class="btn line" href="#responsables">Nos responsables</a>
       </div>
     </div>
@@ -112,9 +133,10 @@ footer small{display:block;font:.9rem var(--body);color:var(--muted)}
     </blockquote>
   </div>
 
-  <section class="block" data-page="cultes">
-    <h2 tabindex="-1">Nos cultes</h2>
-    <div class="list" id="cultesList"></div>
+  <section class="block" data-page="enseignements">
+    <h2 tabindex="-1">Enseignements</h2>
+    <p>Regardez et écoutez les enseignements. Utilisez le bouton de liste, en haut de la vidéo, pour choisir un autre message.</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLJshuS8mXszE" title="Enseignements EREC Spirit Move" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
   </section>
 
   <section class="block" data-page="eglise">
@@ -200,35 +222,34 @@ footer small{display:block;font:.9rem var(--body);color:var(--muted)}
   </section>
 
   <section class="block" data-page="contact">
-    <h2 tabindex="-1">Nous trouver</h2>
-    <p id="adresse">Notre adresse sera bientôt indiquée ici.</p>
-    <p id="telephone"></p>
-    <p id="email"></p>
+  <div class="pro">
+  <h2 tabindex="-1">Contact</h2>
+  <p class="intro">Notre équipe est à votre disposition pour toute information ou demande de prière.</p>
+  <h3>Nos églises</h3>
+  <div class="l"><span>Siège principal</span><b>Sonayo, Garoua</b></div>
+  <div class="l"><span>Annexe</span><b>PK 17, Douala</b></div>
+  <h3>Nous joindre</h3>
+  <div class="l"><span>Téléphone</span><a href="tel:699661208">699 66 12 08</a></div>
+  <div class="l"><span>E-mail</span><a href="mailto:erec.spirit@gmail.com">erec.spirit@gmail.com</a></div>
+  <a class="btn" href="tel:699661208">Appeler l'église</a>
+  </div>
   </section>
 </main>
 
-<footer><span data-nom>EREC Spirit Move</span><small>Église Ressuscitée et Consacrée</small></footer>
+<footer><span class="marque"><b>EREC</b><span>Spirit Move</span></span><small>Église Ressuscitée et Consacrée</small></footer>
 
 <script>
 /* ===== À REMPLIR AVEC VOS INFORMATIONS ===== */
 const CONFIG = {
   nom: "EREC Spirit Move",
   lienTemoignages: "https://script.google.com/macros/s/AKfycbz9DRed-zr400yReX0298l5LVGcXVvw1oDncJ_sCRGp0Jyh8kwxKa5cyXv7P-nwpIhNtg/exec",   // collez ici le lien Google qui finit par /exec
-  email: "",
-  adresse: "",
-  telephone: "",
   dons: {          // remplissez entre les guillemets
-    orange: { numero: "", nom: "" },
-    mtn:    { numero: "", nom: "" },
+    orange: { numero: "699661208", nom: "Mireille Pelagi Laure Anouboudem" },
+    mtn:    { numero: "674316913", nom: "Mireille Pelagi Laure Anouboudem" },
     banque: { banque: "", titulaire: "", compte: "", swift: "" },  // compte = numéro ou IBAN
     paypal: "",    // lien de paiement PayPal (https://...)
     carte:  ""     // lien de paiement par carte Visa (https://...)
   },
-  cultes: [        // exemples à adapter
-    { titre: "Culte du dimanche", quand: "", texte: "Louange, prière et message de la Parole." },
-    { titre: "Étude biblique", quand: "", texte: "Pour comprendre et mettre en pratique la Bible." },
-    { titre: "Réunion de prière", quand: "", texte: "Un temps pour prier ensemble." }
-  ],
   programmes: [
     { titre: "Culte d'action de grâce", quand: "Dimanche à 7h00 GMT",
       texte: "Un rendez-vous de reconnaissance, de célébration et de communion avec Dieu. Un moment pour rendre grâce pour ses bienfaits, recevoir une orientation prophétique et découvrir les directions divines pour avancer dans sa destinée." },
@@ -240,7 +261,7 @@ const CONFIG = {
       texte: "Un rendez-vous de prière intense où les situations compliquées trouvent une réponse en Dieu. Un moment pour briser les blocages, renverser les limites et voir Dieu intervenir là où tout semblait impossible.\nQuand les hommes sont à bout de solutions, Dieu ouvre un chemin !" }
   ],
   temoignages: [], // ex. { titre: "Prénom", texte: "Son témoignage" }
-  responsables: [] // ex. { titre: "Nom", texte: "Sa fonction" }
+  responsables: [ { titre: "Prophétesse Mireille Laure" } ]
 };
 /* =========================================== */
 
@@ -263,20 +284,11 @@ function fill(id, items, emptyText){
   });
 }
 const AUCUN = "Aucun témoignage publié pour le moment. Soyez la première personne à partager le vôtre.";
-fill("cultesList", CONFIG.cultes, "Les horaires seront bientôt communiqués.");
 fill("programmesList", CONFIG.programmes, "Les programmes seront bientôt présentés.");
 fill("temoignagesList", CONFIG.temoignages, AUCUN);
 fill("responsablesList", CONFIG.responsables, "La présentation de nos responsables arrive bientôt.");
 
 document.querySelectorAll("[data-nom]").forEach(el => el.textContent = CONFIG.nom);
-if (CONFIG.adresse) document.getElementById("adresse").textContent = CONFIG.adresse;
-function lien(id, valeur, prefixe){
-  if (!valeur) return;
-  const a = add(document.getElementById(id), "a", valeur);
-  a.href = prefixe + valeur.replace(/\s/g, "");
-}
-lien("telephone", CONFIG.telephone, "tel:");
-lien("email", CONFIG.email, "mailto:");
 
 /* ----- Dons ----- */
 const D = CONFIG.dons;
@@ -304,14 +316,16 @@ function ligne(carte, libelle, valeur, copiable){
   ligne(c, "Numéro", d.numero, true);
   ligne(c, "Nom du compte", d.nom);
 });
+if (D.banque.compte) {
 const banque = carteDon("Virement ou dépôt bancaire");
 ligne(banque, "Banque", D.banque.banque);
 ligne(banque, "Titulaire", D.banque.titulaire);
 ligne(banque, "Compte / IBAN", D.banque.compte, true);
 ligne(banque, "Code SWIFT", D.banque.swift, true);
+}
 [["PayPal", D.paypal, "Donner avec PayPal"], ["Carte Visa", D.carte, "Donner par carte"]].forEach(([titre, url, texte]) => {
+  if (!url.startsWith("https://")) return;
   const c = carteDon(titre);
-  if (!url.startsWith("https://")) { add(c, "p", "Bientôt disponible"); return; }
   const a = add(c, "a", texte, "btn");
   a.href = url; a.target = "_blank"; a.rel = "noopener";
 });
